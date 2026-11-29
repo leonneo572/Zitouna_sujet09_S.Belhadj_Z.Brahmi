@@ -1,0 +1,1 @@
+{"commitInfo":{"timestamp":1795980032236,"operation":"VACUUM START","operationParameters":{"defaultRetentionMillis":"604800000","retentionCheckEnabled":"false","specifiedRetentionMillis":"0"},"engineInfo":"delta-rs:py-1.7.0","txnId":"3c3bfa70-65dd-4272-874b-5639b41a59bb","clientVersion":"delta-rs.py-1.7.0","operationMetrics":{"numFilesToDelete":1,"sizeOfDataToDelete":4932}}}

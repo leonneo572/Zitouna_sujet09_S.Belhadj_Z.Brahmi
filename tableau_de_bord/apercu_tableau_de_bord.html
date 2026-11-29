@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zitouna Coop : tableau de bord</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fafaf7;--card:#fff;--txt:#1f2a1f;--mute:#667064;--line:#dfe3da;--a:#6b8e23;--ok:#2e7d32;--w:#c0762b;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161a14;--card:#1f241c;--txt:#e8ece3;--mute:#9aa596;--line:#323a2d;--a:#9cc13a;--ok:#6fbf73;--w:#e0954a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161a14;--card:#1f241c;--txt:#e8ece3;--mute:#9aa596;--line:#323a2d;--a:#9cc13a;--ok:#6fbf73;--w:#e0954a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0}.sub{color:var(--mute);margin:2px 0 16px}
+.filtres{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+label{font-size:.8rem;color:var(--mute);display:flex;flex-direction:column;gap:2px}
+select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--txt);min-width:170px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi,.carte{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kv{font-size:1.4rem;font-weight:650}.kl{font-size:.8rem;color:var(--mute)}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:12px}
+h2{font-size:.95rem;margin:0 0 10px}
+.l{display:grid;grid-template-columns:104px 1fr 58px;gap:8px;align-items:center;font-size:.85rem;margin:5px 0}
+.l .n{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.t i{display:block;height:100%;border-radius:6px}
+.l b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.col{display:flex;align-items:flex-end;gap:4px;height:150px;margin-top:6px}
+.col div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.65rem;color:var(--mute)}
+.col i{display:block;width:100%;background:var(--a);border-radius:3px 3px 0 0}
+.note{color:var(--mute);font-size:.8rem;margin:8px 0 0}
+.large{grid-column:1/-1}.tab{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:600;font-size:.78rem}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+</style></head><body><main>
+<h1>Zitouna Coop : tableau de bord</h1>
+<p class="sub">Saison 2024-2025 · tables gold du lakehouse</p>
+<div class="filtres">
+<label>Variété<select id="fv"></select></label><label>Délégation<select id="fd"></select></label></div>
+<div class="kpis" id="kpis"></div>
+<div class="grille">
+<div class="carte"><h2>Rendement par délégation (L/t)</h2><div id="rd"></div><p class="note">Filtre : variété.</p></div>
+<div class="carte"><h2>Part extra vierge par mois (% des litres)</h2><div id="em"></div></div>
+<div class="carte"><h2>Température de malaxage et acidité</h2><div id="ac"></div><p class="note">Acidité moyenne (%) par classe ; part extra vierge entre parenthèses (% des lots).</p></div>
+<div class="carte"><h2>Tonnes d’olives livrées par semaine</h2><div class="col" id="sw"></div><p class="note">Semaines indiquées par leur premier jour (jj/mm).</p></div>
+<div class="carte"><h2>Heures d’arrêt par cause</h2><div id="ar1"></div></div>
+<div class="carte"><h2>Heures d’arrêt par machine</h2><div id="ar2"></div></div>
+<div class="carte large"><h2>Détail des arrêts (machine, cause)</h2><div class="tab"><table id="det"></table></div></div>
+</div></main>
+<script>
+const D={"rend": [["Chemlali", "Agareb", 104.1, 20835.0], ["Chemlali", "El Hencha", 113.7, 23317.1], ["Chemlali", "Jebiniana", 163.7, 33118.2], ["Chemlali", "Mahres", 128.9, 25864.0], ["Chemlali", "Sakiet Ezzit", 147.3, 30064.6], ["Chemlali", "Sfax Sud", 196.5, 39210.7], ["Chetoui", "Agareb", 45.8, 9051.7], ["Chetoui", "El Hencha", 83.8, 17049.5], ["Chetoui", "Jebiniana", 120.7, 24127.6], ["Chetoui", "Mahres", 62.3, 12649.2], ["Chetoui", "Sakiet Ezzit", 84.5, 17123.7], ["Chetoui", "Sfax Sud", 99.9, 19674.8]], "mois": [["2024-11", 61.8], ["2024-12", 76.6], ["2025-01", 74.6]], "saison": 71.4, "arrets": [["BROYEUR", "BOURRAGE", 4, 1.23], ["BROYEUR", "MAINTENANCE", 2, 0.48], ["BROYEUR", "SURCHAUFFE", 6, 1.9], ["DECANTEUR", "BOURRAGE", 4, 1.33], ["DECANTEUR", "MAINTENANCE", 5, 1.18], ["DECANTEUR", "SURCHAUFFE", 5, 1.37], ["MALAXEUR", "BOURRAGE", 7, 1.75], ["MALAXEUR", "MAINTENANCE", 5, 1.36], ["MALAXEUR", "SURCHAUFFE", 5, 1.91]], "classes": [["≤ 25 °C", 10, 0.376, 100.0], ["25-28 °C", 46, 0.468, 100.0], ["28-31 °C", 32, 0.676, 84.4], ["> 31 °C", 32, 0.934, 15.6]], "weeks": [["04/11", 107.0], ["11/11", 103.0], ["18/11", 118.0], ["25/11", 104.0], ["02/12", 105.0], ["09/12", 114.0], ["16/12", 101.0], ["23/12", 105.0], ["30/12", 113.0], ["06/01", 105.0], ["13/01", 106.0], ["20/01", 110.0], ["27/01", 60.0]]};
+const fr=(v,n=1)=>v.toLocaleString("fr-FR",{minimumFractionDigits:n,maximumFractionDigits:n});
+const $=id=>document.getElementById(id);
+const opts=(id,vals)=>{$(id).innerHTML='<option value="">Toutes</option>'+vals.map(v=>`<option>${v}</option>`).join("")};
+const uniq=i=>[...new Set(D.rend.map(r=>r[i]))].sort();
+opts("fv",uniq(0));opts("fd",uniq(1));
+function barres(el,rows,max,fmt,col){ // rows: [libelle, valeur]
+  $(el).innerHTML=rows.map(([n,v])=>`<div class="l"><span class="n" title="${n}">${n}</span><span class="t"><i style="width:${Math.max(2,100*v/max)}%;background:var(${col})"></i></span><b>${fmt(v)}</b></div>`).join("")}
+function agr(rows,cle){const m={};rows.forEach(r=>{const k=r[cle];m[k]=m[k]||[0,0];m[k][0]+=r[2];m[k][1]+=r[3]});return m}
+function maj(){
+  const v=$("fv").value,d=$("fd").value;
+  const f=D.rend.filter(r=>(!v||r[0]===v)&&(!d||r[1]===d));
+  const t=f.reduce((s,r)=>s+r[2],0),l=f.reduce((s,r)=>s+r[3],0);
+  const h=D.arrets.reduce((s,a)=>s+a[3],0),n=D.arrets.reduce((s,a)=>s+a[2],0);
+  const k=[["Olives collectées",fr(t)+" t"],["Huile produite",fr(l,0)+" L"],["Rendement moyen",fr(l/t)+" L/t"],["Huile extra vierge",fr(D.saison)+" %"],["Heures d’arrêt",fr(h,2)+" h"],["Nombre d’arrêts",n]];
+  $("kpis").innerHTML=k.map(([a,b])=>`<div class="kpi"><div class="kv">${b}</div><div class="kl">${a}</div></div>`).join("");
+  const g=agr(D.rend.filter(r=>!v||r[0]===v),1);
+  const rd=Object.entries(g).map(([n,x])=>[n,x[1]/x[0]]).sort((a,b)=>b[1]-a[1]);
+  barres("rd",rd,Math.max(...rd.map(r=>r[1])),x=>fr(x),"--a");
+  const sel=d;[...$("rd").children].forEach(e=>{if(sel&&e.firstChild.textContent!==sel)e.style.opacity=.35});
+}
+maj();$("fv").onchange=$("fd").onchange=maj;
+barres("em",D.mois,100,x=>fr(x)+" %","--ok");
+$("ac").innerHTML=D.classes.map(([n,q,a,p])=>`<div class="l"><span class="n">${n}</span><span class="t"><i style="width:${100*a/1.2}%;background:var(--w)"></i></span><b>${fr(a,2)}</b></div><div class="note" style="margin:-2px 0 4px 112px">${q} lots (${fr(p,0)} % extra vierge)</div>`).join("");
+const mw=Math.max(...D.weeks.map(w=>w[1]));
+$("sw").innerHTML=D.weeks.map(([d,v])=>`<div><span>${fr(v,0)}</span><i style="height:${100*v/mw*0.8}%"></i><span>${d}</span></div>`).join("");
+const par=i=>{const m={};D.arrets.forEach(a=>m[a[i]]=(m[a[i]]||0)+a[3]);return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const cap=s=>s[0]+s.slice(1).toLowerCase();
+[["ar1",1],["ar2",0]].forEach(([el,i])=>{const r=par(i).map(([n,v])=>[cap(n),v]);barres(el,r,Math.max(...r.map(x=>x[1])),x=>fr(x,2)+" h","--w")});
+$("det").innerHTML='<thead><tr><th>Machine</th><th>Cause</th><th class="r">Arrêts</th><th class="r">Heures d’arrêt</th><th class="r">Durée moyenne (min)</th></tr></thead><tbody>'+[...D.arrets].sort((a,b)=>b[3]-a[3]).map(a=>`<tr><td>${cap(a[0])}</td><td>${cap(a[1])}</td><td class="r">${a[2]}</td><td class="r">${fr(a[3],2)}</td><td class="r">${fr(a[3]*60/a[2])}</td></tr>`).join("")+'</tbody>';
+</script></body></html>

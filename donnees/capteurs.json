@@ -1,0 +1,1864 @@
+[
+ {
+  "lot_id": "LT0001",
+  "date": "2024-11-04",
+  "mesures": {
+   "temperature_malaxage": -999,
+   "duree_min": 38,
+   "humidite": 40.6
+  },
+  "resultats": {
+   "litres_huile": 2358.7,
+   "acidite": 0.84
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0002",
+  "date": "2024-11-05",
+  "mesures": {
+   "temperature_malaxage": 27.1,
+   "duree_min": 57,
+   "humidite": 43.5
+  },
+  "resultats": {
+   "litres_huile": 1426.4,
+   "acidite": 0.69
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0003",
+  "date": "2024-11-06",
+  "mesures": {
+   "temperature_malaxage": 31.0,
+   "duree_min": 43,
+   "humidite": 50.0
+  },
+  "resultats": {
+   "litres_huile": 2741.5,
+   "acidite": 0.83
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0004",
+  "date": "2024-11-06",
+  "mesures": {
+   "temperature_malaxage": 26.5,
+   "duree_min": 38,
+   "humidite": 45.9
+  },
+  "resultats": {
+   "litres_huile": 2613.3,
+   "acidite": 0.55
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0005",
+  "date": "2024-11-07",
+  "mesures": {
+   "temperature_malaxage": 29.7,
+   "duree_min": 47,
+   "humidite": 48.7
+  },
+  "resultats": {
+   "litres_huile": 1731.1,
+   "acidite": 0.69
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0006",
+  "date": "2024-11-08",
+  "mesures": {
+   "temperature_malaxage": 28.7,
+   "duree_min": 40,
+   "humidite": 44.2
+  },
+  "resultats": {
+   "litres_huile": 2392.6,
+   "acidite": 0.65
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0007",
+  "date": "2024-11-08",
+  "mesures": {
+   "temperature_malaxage": 30.0,
+   "duree_min": 49,
+   "humidite": 50.9
+  },
+  "resultats": {
+   "litres_huile": 2015.9,
+   "acidite": 0.55
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0008",
+  "date": "2024-11-09",
+  "mesures": {
+   "temperature_malaxage": 33.4,
+   "duree_min": 56,
+   "humidite": 44.5
+  },
+  "resultats": {
+   "litres_huile": 2742.5,
+   "acidite": 1.12
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0009",
+  "date": "2024-11-10",
+  "mesures": {
+   "temperature_malaxage": 33.9,
+   "duree_min": 56,
+   "humidite": 52.5
+  },
+  "resultats": {
+   "litres_huile": 2173.6,
+   "acidite": 0.97
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0010",
+  "date": "2024-11-10",
+  "mesures": {
+   "temperature_malaxage": 30.9,
+   "duree_min": 46,
+   "humidite": 40.2
+  },
+  "resultats": {
+   "litres_huile": 1414.9,
+   "acidite": 0.8
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0011",
+  "date": "2024-11-11",
+  "mesures": {
+   "temperature_malaxage": 32.2,
+   "duree_min": 57,
+   "humidite": 54.0
+  },
+  "resultats": {
+   "litres_huile": 2095.0,
+   "acidite": 0.71
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0012",
+  "date": "2024-11-12",
+  "mesures": {
+   "temperature_malaxage": 25.0,
+   "duree_min": 60,
+   "humidite": 48.1
+  },
+  "resultats": {
+   "litres_huile": 2217.0,
+   "acidite": 0.43
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0013",
+  "date": "2024-11-12",
+  "mesures": {
+   "temperature_malaxage": 28.7,
+   "duree_min": 46,
+   "humidite": 50.7
+  },
+  "resultats": {
+   "litres_huile": 1957.8,
+   "acidite": 0.52
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0014",
+  "date": "2024-11-13",
+  "mesures": {
+   "temperature_malaxage": 31.4,
+   "duree_min": 56,
+   "humidite": 41.3
+  },
+  "resultats": {
+   "litres_huile": 2172.9,
+   "acidite": 0.88
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0015",
+  "date": "2024-11-14",
+  "mesures": {
+   "temperature_malaxage": 33.3,
+   "duree_min": 43,
+   "humidite": 50.5
+  },
+  "resultats": {
+   "litres_huile": 2343.1,
+   "acidite": 0.93
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0016",
+  "date": "2024-11-14",
+  "mesures": {
+   "temperature_malaxage": 28.2,
+   "duree_min": 37,
+   "humidite": 46.3
+  },
+  "resultats": {
+   "litres_huile": 1820.4,
+   "acidite": 0.59
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0017",
+  "date": "2024-11-15",
+  "mesures": {
+   "temperature_malaxage": 32.7,
+   "duree_min": 40,
+   "humidite": 53.1
+  },
+  "resultats": {
+   "litres_huile": 1984.4,
+   "acidite": 0.81
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0018",
+  "date": "2024-11-16",
+  "mesures": {
+   "temperature_malaxage": 30.4,
+   "duree_min": 50,
+   "humidite": 47.3
+  },
+  "resultats": {
+   "litres_huile": 2328.8,
+   "acidite": 0.75
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0019",
+  "date": "2024-11-16",
+  "mesures": {
+   "temperature_malaxage": 32.4,
+   "duree_min": 45,
+   "humidite": 45.0
+  },
+  "resultats": {
+   "litres_huile": 2171.0,
+   "acidite": 0.9
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0020",
+  "date": "2024-11-17",
+  "mesures": {
+   "temperature_malaxage": 26.5,
+   "duree_min": 41,
+   "humidite": 41.2
+  },
+  "resultats": {
+   "litres_huile": 1580.3,
+   "acidite": 0.55
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0021",
+  "date": "2024-11-18",
+  "mesures": {
+   "temperature_malaxage": 33.1,
+   "duree_min": 53,
+   "humidite": 52.6
+  },
+  "resultats": {
+   "litres_huile": 1955.0,
+   "acidite": 0.85
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0022",
+  "date": "2024-11-18",
+  "mesures": {
+   "temperature_malaxage": 26.0,
+   "duree_min": 44,
+   "humidite": 42.4
+  },
+  "resultats": {
+   "litres_huile": 2592.0,
+   "acidite": 0.29
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0023",
+  "date": "2024-11-19",
+  "mesures": {
+   "temperature_malaxage": 31.1,
+   "duree_min": 57,
+   "humidite": 42.7
+  },
+  "resultats": {
+   "litres_huile": 2252.1,
+   "acidite": 0.96
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0024",
+  "date": "2024-11-20",
+  "mesures": {
+   "temperature_malaxage": 31.4,
+   "duree_min": 37,
+   "humidite": 48.8
+  },
+  "resultats": {
+   "litres_huile": 1884.6,
+   "acidite": 1.02
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0025",
+  "date": "2024-11-20",
+  "mesures": {
+   "temperature_malaxage": 30.2,
+   "duree_min": 35,
+   "humidite": 49.0
+  },
+  "resultats": {
+   "litres_huile": 1808.1,
+   "acidite": 0.55
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0026",
+  "date": "2024-11-21",
+  "mesures": {
+   "temperature_malaxage": 24.2,
+   "duree_min": 60,
+   "humidite": 40.3
+  },
+  "resultats": {
+   "litres_huile": 1699.8,
+   "acidite": 0.53
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0027",
+  "date": "2024-11-22",
+  "mesures": {
+   "temperature_malaxage": 26.9,
+   "duree_min": 51,
+   "humidite": 53.9
+  },
+  "resultats": {
+   "litres_huile": 2616.0,
+   "acidite": 0.33
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0028",
+  "date": "2024-11-22",
+  "mesures": {
+   "temperature_malaxage": 25.4,
+   "duree_min": 41,
+   "humidite": 53.5
+  },
+  "resultats": {
+   "litres_huile": 1777.7,
+   "acidite": 0.26
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0029",
+  "date": "2024-11-23",
+  "mesures": {
+   "temperature_malaxage": 25.9,
+   "duree_min": 48,
+   "humidite": 46.4
+  },
+  "resultats": {
+   "litres_huile": 1997.5,
+   "acidite": 0.22
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0030",
+  "date": "2024-11-24",
+  "mesures": {
+   "temperature_malaxage": 25.5,
+   "duree_min": 36,
+   "humidite": 47.1
+  },
+  "resultats": {
+   "litres_huile": 2188.3,
+   "acidite": 0.5
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0031",
+  "date": "2024-11-24",
+  "mesures": {
+   "temperature_malaxage": 33.7,
+   "duree_min": 55,
+   "humidite": 52.9
+  },
+  "resultats": {
+   "litres_huile": 2826.7,
+   "acidite": 1.11
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0032",
+  "date": "2024-11-25",
+  "mesures": {
+   "temperature_malaxage": 31.2,
+   "duree_min": 43,
+   "humidite": 48.0
+  },
+  "resultats": {
+   "litres_huile": 2303.4,
+   "acidite": 0.69
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0033",
+  "date": "2024-11-26",
+  "mesures": {
+   "temperature_malaxage": 28.0,
+   "duree_min": 50,
+   "humidite": 49.5
+  },
+  "resultats": {
+   "litres_huile": 1645.0,
+   "acidite": 0.45
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0034",
+  "date": "2024-11-27",
+  "mesures": {
+   "temperature_malaxage": 26.1,
+   "duree_min": 39,
+   "humidite": 47.9
+  },
+  "resultats": {
+   "litres_huile": 1449.0,
+   "acidite": 0.54
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0035",
+  "date": "2024-11-27",
+  "mesures": {
+   "temperature_malaxage": -999,
+   "duree_min": 48,
+   "humidite": 45.5
+  },
+  "resultats": {
+   "litres_huile": 1563.7,
+   "acidite": 0.95
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0036",
+  "date": "2024-11-28",
+  "mesures": {
+   "temperature_malaxage": 31.7,
+   "duree_min": 59,
+   "humidite": 45.5
+  },
+  "resultats": {
+   "litres_huile": 1922.8,
+   "acidite": 0.86
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0037",
+  "date": "2024-11-29",
+  "mesures": {
+   "temperature_malaxage": 26.1,
+   "duree_min": 53,
+   "humidite": 47.4
+  },
+  "resultats": {
+   "litres_huile": 1891.8,
+   "acidite": 0.26
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0038",
+  "date": "2024-11-29",
+  "mesures": {
+   "temperature_malaxage": 28.9,
+   "duree_min": 60,
+   "humidite": 51.9
+  },
+  "resultats": {
+   "litres_huile": 2635.3,
+   "acidite": 0.72
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0039",
+  "date": "2024-11-30",
+  "mesures": {
+   "temperature_malaxage": 27.6,
+   "duree_min": 50,
+   "humidite": 52.2
+  },
+  "resultats": {
+   "litres_huile": 2126.1,
+   "acidite": 0.61
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0040",
+  "date": "2024-12-01",
+  "mesures": {
+   "temperature_malaxage": 25.9,
+   "duree_min": 53,
+   "humidite": 42.7
+  },
+  "resultats": {
+   "litres_huile": 2510.1,
+   "acidite": 0.36
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0041",
+  "date": "2024-12-01",
+  "mesures": {
+   "temperature_malaxage": 24.4,
+   "duree_min": 52,
+   "humidite": 43.7
+  },
+  "resultats": {
+   "litres_huile": 2309.2,
+   "acidite": 0.38
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0042",
+  "date": "2024-12-02",
+  "mesures": {
+   "temperature_malaxage": 32.2,
+   "duree_min": 50,
+   "humidite": 48.4
+  },
+  "resultats": {
+   "litres_huile": 1725.4,
+   "acidite": 0.99
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0043",
+  "date": "2024-12-03",
+  "mesures": {
+   "temperature_malaxage": 27.9,
+   "duree_min": 46,
+   "humidite": 50.2
+  },
+  "resultats": {
+   "litres_huile": 2355.3,
+   "acidite": 0.67
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0044",
+  "date": "2024-12-03",
+  "mesures": {
+   "temperature_malaxage": 27.0,
+   "duree_min": 45,
+   "humidite": 41.6
+  },
+  "resultats": {
+   "litres_huile": 2286.9,
+   "acidite": 0.41
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0045",
+  "date": "2024-12-04",
+  "mesures": {
+   "temperature_malaxage": 25.0,
+   "duree_min": 56,
+   "humidite": 49.3
+  },
+  "resultats": {
+   "litres_huile": 2795.9,
+   "acidite": 0.43
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0046",
+  "date": "2024-12-05",
+  "mesures": {
+   "temperature_malaxage": 300,
+   "duree_min": 46,
+   "humidite": 47.5
+  },
+  "resultats": {
+   "litres_huile": 1444.6,
+   "acidite": 0.55
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0047",
+  "date": "2024-12-05",
+  "mesures": {
+   "temperature_malaxage": 24.7,
+   "duree_min": 37,
+   "humidite": 43.1
+  },
+  "resultats": {
+   "litres_huile": 2273.2,
+   "acidite": 0.22
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0048",
+  "date": "2024-12-06",
+  "mesures": {
+   "temperature_malaxage": 26.9,
+   "duree_min": 53,
+   "humidite": 40.5
+  },
+  "resultats": {
+   "litres_huile": 2855.2,
+   "acidite": 0.34
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0049",
+  "date": "2024-12-07",
+  "mesures": {
+   "temperature_malaxage": -999,
+   "duree_min": 46,
+   "humidite": 54.0
+  },
+  "resultats": {
+   "litres_huile": 1563.1,
+   "acidite": 1.01
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0050",
+  "date": "2024-12-07",
+  "mesures": {
+   "temperature_malaxage": 26.1,
+   "duree_min": 44,
+   "humidite": 51.8
+  },
+  "resultats": {
+   "litres_huile": 1692.6,
+   "acidite": 0.46
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0051",
+  "date": "2024-12-08",
+  "mesures": {
+   "temperature_malaxage": 29.2,
+   "duree_min": 38,
+   "humidite": 51.1
+  },
+  "resultats": {
+   "litres_huile": 2282.1,
+   "acidite": 0.85
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0052",
+  "date": "2024-12-09",
+  "mesures": {
+   "temperature_malaxage": 25.7,
+   "duree_min": 60,
+   "humidite": 40.3
+  },
+  "resultats": {
+   "litres_huile": 1644.0,
+   "acidite": 0.47
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0053",
+  "date": "2024-12-09",
+  "mesures": {
+   "temperature_malaxage": 29.9,
+   "duree_min": 42,
+   "humidite": 50.0
+  },
+  "resultats": {
+   "litres_huile": 2180.5,
+   "acidite": 0.57
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0054",
+  "date": "2024-12-10",
+  "mesures": {
+   "temperature_malaxage": 25.8,
+   "duree_min": 35,
+   "humidite": 48.4
+  },
+  "resultats": {
+   "litres_huile": 1797.1,
+   "acidite": 0.24
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0055",
+  "date": "2024-12-11",
+  "mesures": {
+   "temperature_malaxage": -999,
+   "duree_min": 55,
+   "humidite": 48.7
+  },
+  "resultats": {
+   "litres_huile": 2903.3,
+   "acidite": 0.9
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0056",
+  "date": "2024-12-11",
+  "mesures": {
+   "temperature_malaxage": 32.2,
+   "duree_min": 37,
+   "humidite": 48.5
+  },
+  "resultats": {
+   "litres_huile": 1569.3,
+   "acidite": 0.96
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0057",
+  "date": "2024-12-12",
+  "mesures": {
+   "temperature_malaxage": 33.0,
+   "duree_min": 41,
+   "humidite": 53.1
+  },
+  "resultats": {
+   "litres_huile": 1825.3,
+   "acidite": 1.09
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0058",
+  "date": "2024-12-13",
+  "mesures": {
+   "temperature_malaxage": 30.5,
+   "duree_min": 43,
+   "humidite": 46.6
+  },
+  "resultats": {
+   "litres_huile": 2973.0,
+   "acidite": 0.86
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0059",
+  "date": "2024-12-13",
+  "mesures": {
+   "temperature_malaxage": 31.5,
+   "duree_min": 39,
+   "humidite": 40.8
+  },
+  "resultats": {
+   "litres_huile": 2500.2,
+   "acidite": 1.04
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0060",
+  "date": "2024-12-14",
+  "mesures": {
+   "temperature_malaxage": 33.8,
+   "duree_min": 47,
+   "humidite": 42.9
+  },
+  "resultats": {
+   "litres_huile": 1948.3,
+   "acidite": 1.02
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0061",
+  "date": "2024-12-15",
+  "mesures": {
+   "temperature_malaxage": 30.7,
+   "duree_min": 39,
+   "humidite": 54.0
+  },
+  "resultats": {
+   "litres_huile": 2567.6,
+   "acidite": 0.63
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0062",
+  "date": "2024-12-15",
+  "mesures": {
+   "temperature_malaxage": 32.9,
+   "duree_min": 35,
+   "humidite": 46.6
+  },
+  "resultats": {
+   "litres_huile": 1291.6,
+   "acidite": 0.91
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0063",
+  "date": "2024-12-16",
+  "mesures": {
+   "temperature_malaxage": 26.5,
+   "duree_min": 52,
+   "humidite": 47.0
+  },
+  "resultats": {
+   "litres_huile": 2184.2,
+   "acidite": 0.62
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0064",
+  "date": "2024-12-17",
+  "mesures": {
+   "temperature_malaxage": 27.0,
+   "duree_min": 60,
+   "humidite": 43.4
+  },
+  "resultats": {
+   "litres_huile": 1549.0,
+   "acidite": 0.36
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0065",
+  "date": "2024-12-18",
+  "mesures": {
+   "temperature_malaxage": -999,
+   "duree_min": 45,
+   "humidite": 54.5
+  },
+  "resultats": {
+   "litres_huile": 2617.7,
+   "acidite": 0.52
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0066",
+  "date": "2024-12-18",
+  "mesures": {
+   "temperature_malaxage": 26.8,
+   "duree_min": 42,
+   "humidite": 45.4
+  },
+  "resultats": {
+   "litres_huile": 2720.0,
+   "acidite": 0.6
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0067",
+  "date": "2024-12-19",
+  "mesures": {
+   "temperature_malaxage": 30.6,
+   "duree_min": 46,
+   "humidite": 50.2
+  },
+  "resultats": {
+   "litres_huile": 1699.6,
+   "acidite": 0.78
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0068",
+  "date": "2024-12-20",
+  "mesures": {
+   "temperature_malaxage": 28.2,
+   "duree_min": 50,
+   "humidite": 53.3
+  },
+  "resultats": {
+   "litres_huile": 1316.9,
+   "acidite": 0.45
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0069",
+  "date": "2024-12-20",
+  "mesures": {
+   "temperature_malaxage": 26.8,
+   "duree_min": 54,
+   "humidite": 44.5
+  },
+  "resultats": {
+   "litres_huile": 1818.0,
+   "acidite": 0.42
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0070",
+  "date": "2024-12-21",
+  "mesures": {
+   "temperature_malaxage": 31.6,
+   "duree_min": 53,
+   "humidite": 43.7
+  },
+  "resultats": {
+   "litres_huile": 1792.6,
+   "acidite": 1.04
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0071",
+  "date": "2024-12-22",
+  "mesures": {
+   "temperature_malaxage": 28.6,
+   "duree_min": 51,
+   "humidite": 44.7
+  },
+  "resultats": {
+   "litres_huile": 2394.6,
+   "acidite": 0.73
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0072",
+  "date": "2024-12-22",
+  "mesures": {
+   "temperature_malaxage": 24.9,
+   "duree_min": 43,
+   "humidite": 50.8
+  },
+  "resultats": {
+   "litres_huile": 1780.3,
+   "acidite": 0.29
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0073",
+  "date": "2024-12-23",
+  "mesures": {
+   "temperature_malaxage": 25.3,
+   "duree_min": 52,
+   "humidite": 48.4
+  },
+  "resultats": {
+   "litres_huile": 2142.0,
+   "acidite": 0.46
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0074",
+  "date": "2024-12-24",
+  "mesures": {
+   "temperature_malaxage": -999,
+   "duree_min": 38,
+   "humidite": 47.3
+  },
+  "resultats": {
+   "litres_huile": 2262.8,
+   "acidite": 0.75
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0075",
+  "date": "2024-12-24",
+  "mesures": {
+   "temperature_malaxage": 29.0,
+   "duree_min": 41,
+   "humidite": 43.7
+  },
+  "resultats": {
+   "litres_huile": 2097.1,
+   "acidite": 0.76
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0076",
+  "date": "2024-12-25",
+  "mesures": {
+   "temperature_malaxage": 28.1,
+   "duree_min": 44,
+   "humidite": 43.6
+  },
+  "resultats": {
+   "litres_huile": 2497.0,
+   "acidite": 0.71
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0077",
+  "date": "2024-12-26",
+  "mesures": {
+   "temperature_malaxage": 27.1,
+   "duree_min": 59,
+   "humidite": 46.6
+  },
+  "resultats": {
+   "litres_huile": 2512.7,
+   "acidite": 0.56
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0078",
+  "date": "2024-12-26",
+  "mesures": {
+   "temperature_malaxage": 26.5,
+   "duree_min": 40,
+   "humidite": 45.0
+  },
+  "resultats": {
+   "litres_huile": 1915.0,
+   "acidite": 0.25
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0079",
+  "date": "2024-12-27",
+  "mesures": {
+   "temperature_malaxage": 26.8,
+   "duree_min": 39,
+   "humidite": 50.8
+  },
+  "resultats": {
+   "litres_huile": 1650.7,
+   "acidite": 0.37
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0080",
+  "date": "2024-12-28",
+  "mesures": {
+   "temperature_malaxage": 26.3,
+   "duree_min": 50,
+   "humidite": 52.3
+  },
+  "resultats": {
+   "litres_huile": 1817.7,
+   "acidite": 0.39
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0081",
+  "date": "2024-12-28",
+  "mesures": {
+   "temperature_malaxage": 24.7,
+   "duree_min": 46,
+   "humidite": 52.5
+  },
+  "resultats": {
+   "litres_huile": 2190.8,
+   "acidite": 0.48
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0082",
+  "date": "2024-12-29",
+  "mesures": {
+   "temperature_malaxage": 27.7,
+   "duree_min": 47,
+   "humidite": 54.4
+  },
+  "resultats": {
+   "litres_huile": 1641.2,
+   "acidite": 0.71
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0083",
+  "date": "2024-12-30",
+  "mesures": {
+   "temperature_malaxage": -999,
+   "duree_min": 38,
+   "humidite": 41.4
+  },
+  "resultats": {
+   "litres_huile": 1745.5,
+   "acidite": 0.52
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0084",
+  "date": "2024-12-30",
+  "mesures": {
+   "temperature_malaxage": 31.8,
+   "duree_min": 54,
+   "humidite": 45.1
+  },
+  "resultats": {
+   "litres_huile": 1857.8,
+   "acidite": 0.69
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0085",
+  "date": "2024-12-31",
+  "mesures": {
+   "temperature_malaxage": 27.3,
+   "duree_min": 49,
+   "humidite": 52.1
+  },
+  "resultats": {
+   "litres_huile": 1983.3,
+   "acidite": 0.57
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0086",
+  "date": "2025-01-01",
+  "mesures": {
+   "temperature_malaxage": 24.7,
+   "duree_min": 46,
+   "humidite": 45.1
+  },
+  "resultats": {
+   "litres_huile": 2396.9,
+   "acidite": 0.29
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0087",
+  "date": "2025-01-01",
+  "mesures": {
+   "temperature_malaxage": 28.1,
+   "duree_min": 40,
+   "humidite": 51.1
+  },
+  "resultats": {
+   "litres_huile": 2206.5,
+   "acidite": 0.58
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0088",
+  "date": "2025-01-02",
+  "mesures": {
+   "temperature_malaxage": 29.1,
+   "duree_min": 39,
+   "humidite": 53.7
+  },
+  "resultats": {
+   "litres_huile": 1569.7,
+   "acidite": 0.63
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0089",
+  "date": "2025-01-03",
+  "mesures": {
+   "temperature_malaxage": 31.9,
+   "duree_min": 36,
+   "humidite": 41.0
+  },
+  "resultats": {
+   "litres_huile": 2046.9,
+   "acidite": 0.86
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0090",
+  "date": "2025-01-03",
+  "mesures": {
+   "temperature_malaxage": 28.5,
+   "duree_min": 59,
+   "humidite": 54.1
+  },
+  "resultats": {
+   "litres_huile": 2281.8,
+   "acidite": 0.79
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0091",
+  "date": "2025-01-04",
+  "mesures": {
+   "temperature_malaxage": 31.1,
+   "duree_min": 45,
+   "humidite": 40.7
+  },
+  "resultats": {
+   "litres_huile": 2082.4,
+   "acidite": 0.65
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0092",
+  "date": "2025-01-05",
+  "mesures": {
+   "temperature_malaxage": -999,
+   "duree_min": 45,
+   "humidite": 41.4
+  },
+  "resultats": {
+   "litres_huile": 2404.3,
+   "acidite": 0.52
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0093",
+  "date": "2025-01-05",
+  "mesures": {
+   "temperature_malaxage": 29.7,
+   "duree_min": 59,
+   "humidite": 46.4
+  },
+  "resultats": {
+   "litres_huile": 2959.7,
+   "acidite": 0.68
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0094",
+  "date": "2025-01-06",
+  "mesures": {
+   "temperature_malaxage": 32.4,
+   "duree_min": 57,
+   "humidite": 50.0
+  },
+  "resultats": {
+   "litres_huile": 2447.5,
+   "acidite": 1.04
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0095",
+  "date": "2025-01-07",
+  "mesures": {
+   "temperature_malaxage": 25.5,
+   "duree_min": 49,
+   "humidite": 41.6
+  },
+  "resultats": {
+   "litres_huile": 1880.2,
+   "acidite": 0.57
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0096",
+  "date": "2025-01-07",
+  "mesures": {
+   "temperature_malaxage": 28.6,
+   "duree_min": 50,
+   "humidite": 52.8
+  },
+  "resultats": {
+   "litres_huile": 2150.1,
+   "acidite": 0.63
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0097",
+  "date": "2025-01-08",
+  "mesures": {
+   "temperature_malaxage": 24.8,
+   "duree_min": 37,
+   "humidite": 40.2
+  },
+  "resultats": {
+   "litres_huile": 1708.2,
+   "acidite": 0.44
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0098",
+  "date": "2025-01-09",
+  "mesures": {
+   "temperature_malaxage": 31.2,
+   "duree_min": 46,
+   "humidite": 44.9
+  },
+  "resultats": {
+   "litres_huile": 2308.9,
+   "acidite": 0.8
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0099",
+  "date": "2025-01-10",
+  "mesures": {
+   "temperature_malaxage": 28.3,
+   "duree_min": 56,
+   "humidite": 44.0
+  },
+  "resultats": {
+   "litres_huile": 1645.4,
+   "acidite": 0.57
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0100",
+  "date": "2025-01-10",
+  "mesures": {
+   "temperature_malaxage": 24.7,
+   "duree_min": 50,
+   "humidite": 46.0
+  },
+  "resultats": {
+   "litres_huile": 2188.0,
+   "acidite": 0.27
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0101",
+  "date": "2025-01-11",
+  "mesures": {
+   "temperature_malaxage": 33.4,
+   "duree_min": 51,
+   "humidite": 42.4
+  },
+  "resultats": {
+   "litres_huile": 2087.7,
+   "acidite": 0.99
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0102",
+  "date": "2025-01-12",
+  "mesures": {
+   "temperature_malaxage": 26.0,
+   "duree_min": 42,
+   "humidite": 40.1
+  },
+  "resultats": {
+   "litres_huile": 2272.9,
+   "acidite": 0.42
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0103",
+  "date": "2025-01-12",
+  "mesures": {
+   "temperature_malaxage": 29.3,
+   "duree_min": 40,
+   "humidite": 46.6
+  },
+  "resultats": {
+   "litres_huile": 2037.5,
+   "acidite": 0.74
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0104",
+  "date": "2025-01-13",
+  "mesures": {
+   "temperature_malaxage": 29.0,
+   "duree_min": 37,
+   "humidite": 47.5
+  },
+  "resultats": {
+   "litres_huile": 2505.7,
+   "acidite": 0.46
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0105",
+  "date": "2025-01-14",
+  "mesures": {
+   "temperature_malaxage": 31.1,
+   "duree_min": 54,
+   "humidite": 43.0
+  },
+  "resultats": {
+   "litres_huile": 2739.8,
+   "acidite": 0.88
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0106",
+  "date": "2025-01-14",
+  "mesures": {
+   "temperature_malaxage": 300,
+   "duree_min": 42,
+   "humidite": 54.3
+  },
+  "resultats": {
+   "litres_huile": 1994.9,
+   "acidite": 0.68
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0107",
+  "date": "2025-01-15",
+  "mesures": {
+   "temperature_malaxage": 25.4,
+   "duree_min": 57,
+   "humidite": 49.4
+  },
+  "resultats": {
+   "litres_huile": 2135.9,
+   "acidite": 0.58
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0108",
+  "date": "2025-01-16",
+  "mesures": {
+   "temperature_malaxage": 25.5,
+   "duree_min": 37,
+   "humidite": 54.3
+  },
+  "resultats": {
+   "litres_huile": 1908.5,
+   "acidite": 0.48
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0109",
+  "date": "2025-01-16",
+  "mesures": {
+   "temperature_malaxage": 26.8,
+   "duree_min": 52,
+   "humidite": 41.5
+  },
+  "resultats": {
+   "litres_huile": 1824.5,
+   "acidite": 0.65
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0110",
+  "date": "2025-01-17",
+  "mesures": {
+   "temperature_malaxage": 26.2,
+   "duree_min": 53,
+   "humidite": 52.9
+  },
+  "resultats": {
+   "litres_huile": 2263.4,
+   "acidite": 0.24
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0111",
+  "date": "2025-01-18",
+  "mesures": {
+   "temperature_malaxage": 26.7,
+   "duree_min": 46,
+   "humidite": 42.4
+  },
+  "resultats": {
+   "litres_huile": 2373.3,
+   "acidite": null
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0112",
+  "date": "2025-01-18",
+  "mesures": {
+   "temperature_malaxage": 26.9,
+   "duree_min": 56,
+   "humidite": 49.9
+  },
+  "resultats": {
+   "litres_huile": 1798.5,
+   "acidite": null
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0113",
+  "date": "2025-01-19",
+  "mesures": {
+   "temperature_malaxage": 25.6,
+   "duree_min": 38,
+   "humidite": 49.8
+  },
+  "resultats": {
+   "litres_huile": 2078.7,
+   "acidite": null
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0114",
+  "date": "2025-01-20",
+  "mesures": {
+   "temperature_malaxage": 25.6,
+   "duree_min": 54,
+   "humidite": 45.9
+  },
+  "resultats": {
+   "litres_huile": 947.8,
+   "acidite": null
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0115",
+  "date": "2025-01-20",
+  "mesures": {
+   "temperature_malaxage": 33.8,
+   "duree_min": 39,
+   "humidite": 45.5
+  },
+  "resultats": {
+   "litres_huile": 2950.3,
+   "acidite": null
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0116",
+  "date": "2025-01-21",
+  "mesures": {
+   "temperature_malaxage": 27.2,
+   "duree_min": 49,
+   "humidite": 42.1
+  },
+  "resultats": {
+   "litres_huile": 1897.6,
+   "acidite": null
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0117",
+  "date": "2025-01-22",
+  "mesures": {
+   "temperature_malaxage": 27.8,
+   "duree_min": 54,
+   "humidite": 50.2
+  },
+  "resultats": {
+   "litres_huile": 2091.2,
+   "acidite": null
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0118",
+  "date": "2025-01-22",
+  "mesures": {
+   "temperature_malaxage": 25.4,
+   "duree_min": 47,
+   "humidite": 40.8
+  },
+  "resultats": {
+   "litres_huile": 2249.8,
+   "acidite": null
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0119",
+  "date": "2025-01-23",
+  "mesures": {
+   "temperature_malaxage": 33.7,
+   "duree_min": 60,
+   "humidite": 50.9
+  },
+  "resultats": {
+   "litres_huile": 2401.8,
+   "acidite": null
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0120",
+  "date": "2025-01-24",
+  "mesures": {
+   "temperature_malaxage": 29.1,
+   "duree_min": 40,
+   "humidite": 42.9
+  },
+  "resultats": {
+   "litres_huile": 2819.9,
+   "acidite": null
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0121",
+  "date": "2025-01-24",
+  "mesures": {
+   "temperature_malaxage": 27.6,
+   "duree_min": 55,
+   "humidite": 45.5
+  },
+  "resultats": {
+   "litres_huile": 1781.2,
+   "acidite": null
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0122",
+  "date": "2025-01-25",
+  "mesures": {
+   "temperature_malaxage": 32.6,
+   "duree_min": 58,
+   "humidite": 51.3
+  },
+  "resultats": {
+   "litres_huile": 2025.0,
+   "acidite": null
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0123",
+  "date": "2025-01-26",
+  "mesures": {
+   "temperature_malaxage": 27.5,
+   "duree_min": 57,
+   "humidite": 44.5
+  },
+  "resultats": {
+   "litres_huile": 2144.2,
+   "acidite": null
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0124",
+  "date": "2025-01-26",
+  "mesures": {
+   "temperature_malaxage": 28.1,
+   "duree_min": 57,
+   "humidite": 43.9
+  },
+  "resultats": {
+   "litres_huile": 1731.6,
+   "acidite": null
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0125",
+  "date": "2025-01-27",
+  "mesures": {
+   "temperature_malaxage": 31.0,
+   "duree_min": 44,
+   "humidite": 46.9
+  },
+  "resultats": {
+   "litres_huile": 1565.6,
+   "acidite": null
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0126",
+  "date": "2025-01-28",
+  "mesures": {
+   "temperature_malaxage": 25.7,
+   "duree_min": 54,
+   "humidite": 42.7
+  },
+  "resultats": {
+   "litres_huile": 2559.9,
+   "acidite": null
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0127",
+  "date": "2025-01-28",
+  "mesures": {
+   "temperature_malaxage": 28.9,
+   "duree_min": 38,
+   "humidite": 44.1
+  },
+  "resultats": {
+   "litres_huile": 1770.0,
+   "acidite": null
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0128",
+  "date": "2025-01-29",
+  "mesures": {
+   "temperature_malaxage": 33.6,
+   "duree_min": 55,
+   "humidite": 47.1
+  },
+  "resultats": {
+   "litres_huile": 1879.6,
+   "acidite": null
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ },
+ {
+  "lot_id": "LT0129",
+  "date": "2025-01-30",
+  "mesures": {
+   "temperature_malaxage": 30.6,
+   "duree_min": 50,
+   "humidite": 44.7
+  },
+  "resultats": {
+   "litres_huile": 1615.1,
+   "acidite": null
+  },
+  "alertes": []
+ },
+ {
+  "lot_id": "LT0130",
+  "date": "2025-01-31",
+  "mesures": {
+   "temperature_malaxage": 33.9,
+   "duree_min": 57,
+   "humidite": 45.7
+  },
+  "resultats": {
+   "litres_huile": 2461.3,
+   "acidite": null
+  },
+  "alertes": [
+   "temperature_haute"
+  ]
+ }
+]

@@ -90,7 +90,7 @@ def sql_simple(sql):
 def ecrire_markdown(chemin):
     L = ["# Cartes du tableau de bord Zitouna Coop", "",
          "Fichier genere par `python tableau_de_bord/cartes.py` : ne pas modifier a la main.", "",
-         "Source de donnees : `gold.sqlite` (Metabase) ou `gold.duckdb` (Superset), produits par `phase3_lakehouse/07_gold.py`.",
+         "Source de donnees : `tableau_de_bord/gold.sqlite` (Metabase) ou `tableau_de_bord/gold.duckdb` (Superset), produits par `phase3_lakehouse/07_gold.py`.",
          "Les blocs `[[ ... ]]` sont des filtres de champ optionnels Metabase : dans l'editeur SQL, declarer les variables "
          "`variete` et `delegation` de type **Filtre de champ**, reliees aux colonnes `variete` et `delegation` de la table "
          "`gold_rendement` (c'est ce qui affiche une liste deroulante). "

@@ -1,11 +1,19 @@
 """Cree dans Metabase (API REST, bibliotheque standard uniquement) :
-  - la source de donnees "Zitouna gold" (gold.sqlite), si elle n'existe pas ;
+  - la source de donnees "Zitouna gold" (tableau_de_bord/gold.sqlite), si elle n'existe pas ;
   - une collection "Zitouna Coop" avec les 15 cartes de cartes.py ;
   - le tableau de bord "Zitouna Coop - tableau de bord" avec les filtres Variete et Delegation (listes deroulantes).
 
-Usage (Metabase demarre sur http://localhost:3000, gold.sqlite genere par 07_gold.py) :
-    python tableau_de_bord/creer_dashboard_metabase.py --user vous@exemple.com --password MOT_DE_PASSE
+Le script peut etre relance sans erreur : si le tableau de bord existe deja, il l'indique et s'arrete (code 0) sans rien
+dupliquer ; avec --remplacer, l'ancien tableau de bord et ses cartes sont archives (recuperables dans la corbeille de
+Metabase) puis recrees. Les cartes restees seules apres une execution interrompue sont archivees automatiquement.
+
+Identifiants : variables d'environnement METABASE_USER et METABASE_PASSWORD (lues dans common.py ; jamais passees en
+parametre). METABASE_URL est facultative (par defaut http://localhost:3000).
+
+Usage (Metabase demarre, gold.sqlite genere par 07_gold.py) :
+    python tableau_de_bord/creer_dashboard_metabase.py
 Metabase dans Docker : --db /chemin/vu/par/le/conteneur/gold.sqlite (voir le README).
+Metabase et ses fichiers (metabase.jar, metabase.db.*, plugins/) se trouvent dans ce meme dossier tableau_de_bord/.
 Ecrit pour l'API de Metabase 0.47 ou plus recent ; en cas d'erreur le message de Metabase est affiche tel quel.
 """
 import argparse, json, sys, time, uuid
@@ -13,9 +21,11 @@ import urllib.request, urllib.error
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from common import METABASE_URL, METABASE_USER, METABASE_PASSWORD
 from cartes import CARTES, FILTRES, COLONNE_FILTRE, TABLE_FILTRES, AFFICHAGE_MB
 
-RACINE = Path(__file__).resolve().parents[1]
+DOSSIER = Path(__file__).resolve().parent          # tableau_de_bord/
 NOM_SOURCE = "Zitouna gold"
 NOM_COLLECTION = "Zitouna Coop"
 NOM_TABLEAU = "Zitouna Coop - tableau de bord"
@@ -26,7 +36,8 @@ class Metabase:
         self.url = url.rstrip("/")
         self.session = self.appel("POST", "/api/session", {"username": user, "password": password}, auth=False)["id"]
 
-    def appel(self, methode, chemin, corps=None, auth=True):
+    def appel(self, methode, chemin, corps=None, auth=True, tolerant=False):
+        """tolerant=True : en cas d'erreur HTTP, affiche un avertissement et renvoie None au lieu d'arreter."""
         req = urllib.request.Request(self.url + chemin, method=methode,
                                      data=json.dumps(corps).encode() if corps is not None else None)
         req.add_header("Content-Type", "application/json")
@@ -37,7 +48,11 @@ class Metabase:
                 texte = r.read().decode()
                 return json.loads(texte) if texte else {}
         except urllib.error.HTTPError as e:
-            sys.exit(f"Erreur Metabase {e.code} sur {methode} {chemin} : {e.read().decode()[:600]}")
+            detail = e.read().decode()[:600]
+            if tolerant:
+                print(f"  avertissement : Metabase {e.code} sur {methode} {chemin} (ignore) : {detail[:160]}")
+                return None
+            sys.exit(f"Erreur Metabase {e.code} sur {methode} {chemin} : {detail}")
         except urllib.error.URLError as e:
             sys.exit(f"Metabase injoignable ({self.url}) : {e.reason}")
 
@@ -73,11 +88,31 @@ def champs_filtres(mb, db_id):
     resultat = {}
     for nom, colonne in COLONNE_FILTRE.items():
         fid = ids[colonne]
-        # liste deroulante : valeurs du champ mises en cache, puis analyse des valeurs
-        mb.appel("PUT", f"/api/field/{fid}", {"has_field_values": "list"})
-        mb.appel("POST", f"/api/field/{fid}/rescan_values")
+        # liste deroulante : valeurs du champ mises en cache, puis analyse des valeurs.
+        # Ces appels sont facultatifs (Metabase peut refuser la reanalyse, par exemple pendant la synchronisation) :
+        # on continue en cas d'echec, puis on verifie que la liste contient bien des valeurs.
+        mb.appel("PUT", f"/api/field/{fid}", {"has_field_values": "list"}, tolerant=True)
+        mb.appel("POST", f"/api/field/{fid}/rescan_values", tolerant=True)
+        v = mb.appel("GET", f"/api/field/{fid}/values", tolerant=True)
+        n = len(v.get("values", [])) if isinstance(v, dict) else 0
+        if n:
+            print(f"  liste deroulante '{colonne}' : {n} valeur(s)")
+        else:
+            print(f"  attention : aucune valeur pour '{colonne}' pour l'instant. Si la liste reste vide : Administration > "
+                  f"Modele de donnees > {TABLE_FILTRES} > {colonne} > Afficher les valeurs = Liste de valeurs > Reanalyser les valeurs.")
         resultat[nom] = fid
     return resultat
+
+
+def elements(mb, coll, modele):
+    """Elements (cartes ou tableaux de bord) non archives d'une collection."""
+    r = mb.appel("GET", f"/api/collection/{coll}/items?models={modele}")
+    liste = r["data"] if isinstance(r, dict) else r
+    return [i for i in liste if i.get("model", modele) == modele]
+
+
+def archiver(mb, modele, ident):
+    mb.appel("PUT", f"/api/{modele}/{ident}", {"archived": True})
 
 
 def collection(mb):
@@ -89,19 +124,38 @@ def collection(mb):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--url", default="http://localhost:3000")
-    ap.add_argument("--user", required=True)
-    ap.add_argument("--password", required=True)
-    ap.add_argument("--db", default=str(RACINE / "gold.sqlite"), help="chemin de gold.sqlite VU PAR Metabase")
+    ap.add_argument("--url", default=METABASE_URL, help="adresse de Metabase (defaut : variable METABASE_URL ou http://localhost:3000)")
+    ap.add_argument("--remplacer", action="store_true",
+                    help="si le tableau de bord existe deja, l'archiver avec ses cartes puis le recreer")
+    ap.add_argument("--db", default=str(DOSSIER / "gold.sqlite"), help="chemin de gold.sqlite VU PAR Metabase")
     a = ap.parse_args()
 
-    if not (RACINE / "gold.sqlite").exists():
-        sys.exit("gold.sqlite introuvable : lancez d'abord python phase3_lakehouse/07_gold.py")
+    if not (DOSSIER / "gold.sqlite").exists():
+        sys.exit("tableau_de_bord/gold.sqlite introuvable : lancez d'abord python phase3_lakehouse/07_gold.py")
 
-    mb = Metabase(a.url, a.user, a.password)
+    if not METABASE_USER or not METABASE_PASSWORD:
+        sys.exit("Variables d'environnement METABASE_USER et METABASE_PASSWORD absentes : definissez-les (voir le README), "
+                 "puis ouvrez un nouveau terminal.")
+    mb = Metabase(a.url, METABASE_USER, METABASE_PASSWORD)
     db_id = trouver_ou_creer_source(mb, a.db)
     coll = collection(mb)
     champ = champs_filtres(mb, db_id)
+
+    # tableau de bord deja present : ne rien dupliquer, ne pas echouer
+    existants = [d for d in elements(mb, coll, "dashboard") if d["name"] == NOM_TABLEAU]
+    if existants and not a.remplacer:
+        print(f"Le tableau de bord '{NOM_TABLEAU}' existe deja : {a.url}/dashboard/{existants[0]['id']}")
+        print("Rien n'a ete modifie. Relancer avec --remplacer pour le recreer (l'ancien est archive, pas supprime).")
+        return
+    for d in existants:
+        archiver(mb, "dashboard", d["id"])
+        print(f"Ancien tableau de bord archive (id {d['id']})")
+    titres = {c["titre"] for c in CARTES}
+    anciennes = [k for k in elements(mb, coll, "card") if k["name"] in titres]
+    for k in anciennes:
+        archiver(mb, "card", k["id"])
+    if anciennes:
+        print(f"{len(anciennes)} ancienne(s) carte(s) archivee(s) avant recreation")
 
     # un identifiant par filtre (variable de requete + parametre de tableau de bord)
     param_id = {nom: uuid.uuid4().hex[:8] for nom in FILTRES}

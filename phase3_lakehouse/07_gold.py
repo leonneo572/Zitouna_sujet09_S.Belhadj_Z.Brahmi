@@ -447,29 +447,46 @@ print("Rapport genere :", RAPPORT)
 # Export des tables gold vers gold.duckdb et gold.sqlite (sources de donnees pour Metabase / Superset)
 # ---------------------------------------------------------------------------------------------
 import sqlite3
+import duckdb
 import pyarrow as pa
 
 TABLES_GOLD = ["gold_rendement", "gold_qualite_huile", "gold_arrets_machines",
                "gold_temperature_acidite", "gold_livraisons_hebdo"]
-for f in (GOLD_DUCKDB, GOLD_SQLITE):
-    if f.exists():
-        f.unlink()                      # on repart de zero (ferme Metabase/Superset avant de relancer sous Windows)
+TABLEAU_DE_BORD.mkdir(exist_ok=True)
 
 def type_sqlite(t):
     return "INTEGER" if pa.types.is_integer(t) else "REAL" if pa.types.is_floating(t) else "TEXT"
 
-dcon = connecter(GOLD_DUCKDB)
-lite = sqlite3.connect(GOLD_SQLITE)
+# Les fichiers ne sont JAMAIS supprimes : sous Windows, un fichier ouvert par Metabase ou Superset ne peut pas etre
+# efface. On remplace le contenu des tables dans le fichier existant (DROP / CREATE / INSERT dans une transaction).
 titre("Export des tables gold pour la BI")
-for nom in TABLES_GOLD:
-    t = lire_delta(nom)
-    dcon.register("src", t)
-    dcon.execute(f"CREATE TABLE {nom} AS SELECT * FROM src")
-    dcon.unregister("src")
-    colonnes = ", ".join(f"{c.name} {type_sqlite(c.type)}" for c in t.schema)
-    lite.execute(f"CREATE TABLE {nom} ({colonnes})")
-    lite.executemany(f"INSERT INTO {nom} VALUES ({', '.join('?' * len(t.schema))})",
-                     [tuple(r.values()) for r in t.to_pylist()])
-    print(f"  {nom:28} {t.num_rows:>4} lignes -> gold.duckdb et gold.sqlite")
-lite.commit(); lite.close(); dcon.close()
-print("Fichiers :", GOLD_DUCKDB, "et", GOLD_SQLITE)
+donnees = {nom: lire_delta(nom) for nom in TABLES_GOLD}
+
+# --- SQLite (Metabase)
+try:
+    lite = sqlite3.connect(GOLD_SQLITE, timeout=30)       # attend jusqu'a 30 s si Metabase lit au meme moment
+    with lite:                                             # une seule transaction : valide tout ou rien
+        for nom, t in donnees.items():
+            colonnes = ", ".join(f"{c.name} {type_sqlite(c.type)}" for c in t.schema)
+            lite.execute(f"DROP TABLE IF EXISTS {nom}")
+            lite.execute(f"CREATE TABLE {nom} ({colonnes})")
+            lite.executemany(f"INSERT INTO {nom} VALUES ({', '.join('?' * len(t.schema))})",
+                             [tuple(r.values()) for r in t.to_pylist()])
+    lite.close()
+    print(f"  {GOLD_SQLITE.name:12} mis a jour : {', '.join(f'{n} ({t.num_rows})' for n, t in donnees.items())}")
+except sqlite3.OperationalError as e:
+    print(f"  ATTENTION : {GOLD_SQLITE.name} n'a pas pu etre mis a jour ({e}). Fermez l'outil qui l'utilise et relancez.")
+
+# --- DuckDB (Superset) : un fichier DuckDB ouvert par un autre processus n'est pas modifiable
+try:
+    dcon = connecter(GOLD_DUCKDB)
+    for nom, t in donnees.items():
+        dcon.register("src", t)
+        dcon.execute(f"CREATE OR REPLACE TABLE {nom} AS SELECT * FROM src")
+        dcon.unregister("src")
+    dcon.close()
+    print(f"  {GOLD_DUCKDB.name:12} mis a jour : {', '.join(f'{n} ({t.num_rows})' for n, t in donnees.items())}")
+except (duckdb.Error, OSError) as e:
+    print(f"  ATTENTION : {GOLD_DUCKDB.name} n'a pas pu etre mis a jour (fichier utilise par un autre processus ?) : "
+          f"{str(e).splitlines()[0][:150]}")
+print("Dossier :", TABLEAU_DE_BORD)

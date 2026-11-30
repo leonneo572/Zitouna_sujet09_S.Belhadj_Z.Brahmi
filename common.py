@@ -1,5 +1,6 @@
 """Outils communs : chemins, connexion DuckDB, macros SQL, helpers Delta."""
 from pathlib import Path
+import os
 import duckdb
 
 RACINE = Path(__file__).resolve().parent
@@ -7,10 +8,17 @@ DONNEES = RACINE / "donnees"
 LAKE = RACINE / "lake"
 LAKEHOUSE = RACINE / "lakehouse"
 WAREHOUSE_DB = RACINE / "warehouse.duckdb"
-GOLD_DUCKDB = RACINE / "gold.duckdb"      # export des tables gold pour les outils BI (Superset)
-GOLD_SQLITE = RACINE / "gold.sqlite"      # meme export en SQLite (Metabase, sans pilote supplementaire)
+TABLEAU_DE_BORD = RACINE / "tableau_de_bord"          # tout ce qui concerne la BI (Metabase, Superset)
+GOLD_DUCKDB = TABLEAU_DE_BORD / "gold.duckdb"        # export des tables gold pour Superset
+GOLD_SQLITE = TABLEAU_DE_BORD / "gold.sqlite"        # meme export en SQLite (Metabase, sans pilote supplementaire)
 
 # Dates d'ingestion simulees (zone raw) : lot 1 = fichiers initiaux, lot 2 = resultats du laboratoire
+# Metabase : identifiants lus dans les variables d'environnement du systeme (jamais ecrits dans le code ni passes
+# en parametre de ligne de commande). Voir le README pour les definir.
+METABASE_URL = os.environ.get("METABASE_URL", "http://localhost:3000")
+METABASE_USER = os.environ.get("METABASE_USER")
+METABASE_PASSWORD = os.environ.get("METABASE_PASSWORD")
+
 D1 = "2025-02-01"
 D2 = "2025-02-08"
 

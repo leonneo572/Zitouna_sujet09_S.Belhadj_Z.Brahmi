@@ -11,7 +11,7 @@ ORDRE = [
     "phase2_lake/04_analyse_croisee.py", "phase2_lake/05_limites.py",
     "phase3_lakehouse/01_bronze.py", "phase3_lakehouse/02_silver.py", "phase3_lakehouse/03_merge.py",
     "phase3_lakehouse/04_update.py", "phase3_lakehouse/05_time_travel.py", "phase3_lakehouse/06_effacement.py",
-    "phase3_lakehouse/07_gold.py", "phase3_lakehouse/08_bonus.py",
+    "phase3_lakehouse/07_gold.py", "phase3_lakehouse/08_extra.py",
 ]
 for s in ORDRE:
     print(f"\n>>>>>>>>>> {s}", flush=True)
